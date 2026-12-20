@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 5000
 
 # 7. Start Flask application using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} app:app"]
